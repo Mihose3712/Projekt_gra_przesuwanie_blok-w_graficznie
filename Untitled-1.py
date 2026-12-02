@@ -3,10 +3,11 @@ import pygame as py
 import random
 import time
 class Block: #klocki na planszy
-    def __init__(self,val,pos_x,pos_y):
+    def __init__(self,val,pos_x,pos_y,color):
         self.val = val
         self.pos_x = pos_x
         self.pos_y = pos_y
+        self.color = color 
     
 def find_block(blocks, x, y):
     for block in blocks:
@@ -35,11 +36,7 @@ def change_pos(blocks, x1, y1, x2, y2):
 
 def draw_blocks(blocks):
     print()
-    for block in sorted(blocks, key=lambda b: (b.pos_x, b.pos_y)):
-        print(f"{block.val:2}", end=" ")
-        if block.pos_y == 3:   # koniec wiersza
-            print()
-
+    
 def is_sorted(blocks):
     for i in range(len(blocks)):
         if(blocks[i+1].val >= blocks[i].val):
