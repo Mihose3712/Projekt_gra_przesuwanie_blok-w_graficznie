@@ -2,6 +2,14 @@
 import pygame as py
 import random
 import time
+py.init()
+py.display.init()
+py.font.init()
+HEIGHT = 404
+WIDTH = 404
+RED = (255,0,0)
+screen = py.display.set_mode((HEIGHT, WIDTH))
+
 class Block: #klocki na planszy
     def __init__(self,val,pos_x,pos_y,color):
         self.val = val
@@ -48,7 +56,7 @@ blocks = [] #lista klocków
 i = 0 #itertaor 
 for x in range(4):
     for y in range(4):
-        blocks.append(Block(values[i],x,y))
+        blocks.append(Block(values[i],x,y,RED))
         i = i+1
 while(is_sorted(blocks)==False):
     draw_blocks(blocks)
