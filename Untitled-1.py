@@ -2,13 +2,21 @@
 import pygame as py
 import random
 import time
+py.init()
+py.display.init()
+py.font.init()
+HEIGHT = 404
+WIDTH = 404
+RED = (255,0,0)
+screen = py.display.set_mode((HEIGHT, WIDTH))
+
 class Block: #klocki na planszy
     def __init__(self,val,pos_x,pos_y,color):
         self.val = val
         self.pos_x = pos_x
         self.pos_y = pos_y
         self.color = color 
-    
+
 def find_block(blocks, x, y):
     for block in blocks:
         if block.pos_x == x and block.pos_y == y:
@@ -27,16 +35,16 @@ def change_pos(blocks, x1, y1, x2, y2):
         return -1
     if a.val != 0 and b.val != 0:
         return -1
-    
+
     a.pos_x, b.pos_x = b.pos_x, a.pos_x
     a.pos_y, b.pos_y = b.pos_y, a.pos_y
     a, b = b, a
-    
+
     return 1
 
 def draw_blocks(blocks):
     print()
-    
+
 def is_sorted(blocks):
     for i in range(len(blocks)):
         if(blocks[i+1].val >= blocks[i].val):
@@ -48,7 +56,7 @@ blocks = [] #lista klocków
 i = 0 #itertaor 
 for x in range(4):
     for y in range(4):
-        blocks.append(Block(values[i],x,y))
+        blocks.append(Block(values[i],x,y,RED))
         i = i+1
 while(is_sorted(blocks)==False):
     draw_blocks(blocks)
@@ -56,4 +64,3 @@ while(is_sorted(blocks)==False):
     text = input()
     x1, y1, x2, y2 = [int(n) for n in text.split(" ")]
     change_pos(blocks,x1, y1, x2, y2)
-
