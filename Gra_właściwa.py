@@ -57,10 +57,10 @@ def find_zero(blocks):
             return blok.pos_x,blok.pos_y
     return 0,0
 def is_sorted(blocks):
-    for i in range(len(blocks)-1):
-        if((blocks[i+1].pos_y*4)+blocks[i+1].pos_x != i or blocks[15].val != 0):
+    for block in blocks:
+        if block.val != 0 and block.pos_y * 4 + block.pos_x != block.val - 1:
             return False
-    return True 
+    return True
 values = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
 random.shuffle(values)
 blocks = [] #lista klocków
@@ -77,7 +77,7 @@ for x in range(4):
     for y in range(4):
         blocks.append(Block(values[i],x,y,RED))
         i = i+1
-while running:
+while running == True:
     screen.fill("grey")
     
     for event in py.event.get():
