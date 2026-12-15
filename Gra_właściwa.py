@@ -15,23 +15,23 @@ class Block: #klocki na planszy
         self.pos_y = pos_y
         self.color = color 
 
-def find_block(blocks, x, y):
+def find_block(blocks, x, y): #funkcja znajdująca blok 
     for block in blocks:
         if block.pos_x == x and block.pos_y == y:
             return block
-    return None
+    return None #wyjątek dla niestniejącego bloku 
 
 def change_pos(blocks, x1, y1, x2, y2):
     a = find_block(blocks, x1, y1)
     b = find_block(blocks, x2, y2)
 
-    if a is None or b is None:
+    if a is None or b is None: #wujątek dla niestniejącyh 
         return -1
-    if a is b:
+    if a is b: #wyjątek dla tych samych bloków 
         return -1
-    if abs(x1 - x2) + abs(y1 - y2) != 1:
+    if abs(x1 - x2) + abs(y1 - y2) != 1: #warunek sprawdzający czy bloki są obok siebie
         return -1
-    if a.val != 0 and b.val != 0:
+    if a.val != 0 and b.val != 0: #warunek gdy oba są zerem
         return -1
 
     a.pos_x, b.pos_x = b.pos_x, a.pos_x
@@ -40,23 +40,23 @@ def change_pos(blocks, x1, y1, x2, y2):
 
     return 1
 
-def draw_blocks(blocks):
+def draw_blocks(blocks): #funkcja rysująca planszę 
     for i in range(len(blocks)):
-        temp_text = str(blocks[i].val)
-        rect = py.Rect(blocks[i].pos_x*101,blocks[i].pos_y*101,100,100)
+        temp_text = str(blocks[i].val) #tekst na klocku 
+        rect = py.Rect(blocks[i].pos_x*101,blocks[i].pos_y*101,100,100) #definiowanie klocka 
         if blocks[i].val != 0:
-            py.draw.rect(screen,RED,rect)
-            text_surf = font.render(temp_text, True, (255, 255, 255))
-            text_rect = text_surf.get_rect(center=rect.center)
-            screen.blit(text_surf, text_rect)
+            py.draw.rect(screen,RED,rect) #rysowanie czerwoenego klocka 
+            text_surf = font.render(temp_text, True, (255, 255, 255)) #robienie napisu 
+            text_rect = text_surf.get_rect(center=rect.center) #centrowanie napisu na srodku klocka
+            screen.blit(text_surf, text_rect) #rysowanie napisu 
         
 
-def find_zero(blocks):
+def find_zero(blocks):#funkcja szukająca klocka wartosci 0 
     for blok in blocks:
         if blok.val==0:
             return blok.pos_x,blok.pos_y
     return 0,0
-def is_sorted(blocks):
+def is_sorted(blocks):#warunek wygranej 
     for block in blocks:
         if block.val != 0 and block.pos_y * 4 + block.pos_x != block.val - 1:
             return False
@@ -77,6 +77,7 @@ for x in range(4):
     for y in range(4):
         blocks.append(Block(values[i],x,y,RED))
         i = i+1
+
 while running == True:
     screen.fill("grey")
     
