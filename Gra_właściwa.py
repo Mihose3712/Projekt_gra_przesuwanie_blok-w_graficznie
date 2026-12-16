@@ -72,22 +72,22 @@ font = py.font.SysFont(None, 36)
 screen = py.display.set_mode((HEIGHT, WIDTH))
 running = True
 clock = py.time.Clock()
-clock.tick(60)
+clock.tick(60)# 60 FPS
 for x in range(4):
     for y in range(4):
         blocks.append(Block(values[i],x,y,RED))
         i = i+1
 
 while running == True:
-    screen.fill("grey")
+    screen.fill("grey")#Tło 
     
     for event in py.event.get():
         if event.type == py.QUIT:
             running = False
         if event.type == py.MOUSEBUTTONDOWN:
             temp_x,temp_y=event.pos
-            x_zero,y_zero=find_zero(blocks)
-            change_pos(blocks,temp_x//101,temp_y//101,x_zero,y_zero)
+            x_zero,y_zero=find_zero(blocks)#pozycja klocka zero 
+            change_pos(blocks,temp_x//101,temp_y//101,x_zero,y_zero) #dzielenie przez 101 popnieważ bloki mają taką szerokosć
             print("test")
     if is_sorted(blocks) == True:
         running = False
